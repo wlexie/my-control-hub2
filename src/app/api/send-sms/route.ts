@@ -8,7 +8,7 @@ import type { IncomingMessage } from 'http';
 // --- CONFIGURATION ---
 // IMPORTANT: For security, store these secrets in environment variables (.env.local)
 // and access them with process.env.MESSAGEBIRD_API_KEY, etc.
-const MESSAGEBIRD_API_KEY = 'jR0kbXM2FxlNHMblz7sV33G6d'; // Replace with your actual key from .env
+const MESSAGEBIRD_API_KEY = 'i6eEjcUDkU9mCY6TuenfgIQoi'; // Replace with your actual key from .env
 const MESSAGEBIRD_CHANNEL_ID = '7e68f5e4-965d-4bbc-9b37-017de54c0d17'; // Replace with your channel ID from .env
 const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL || 'http://localhost:3000';
 
