@@ -108,36 +108,103 @@ export default function Signup() {
 
   const handleRequestAccess = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+
+    // Previously the submit button was silently disabled until a department
+    // was picked, which looked like "sign up does nothing". Tell the user instead.
+    if (!department) {
+      setError("Please select your department.");
+      return;
+    }
+
     setLoading(true);
     setError(null);
 
     try {
+      // The backend reads these as query parameters (@RequestParam), not a JSON
+      // body. Sending them as JSON caused "400 must not be null".
       const response = await api.post<ApiResponse>(
         "/account/save-system-user",
+        null,
         {
-          firstName: formData.firstName,
-          lastName: formData.lastName,
-          email: formData.email,
-          phoneNumber: formData.phoneNumber,
-          department,
-        }
+          params: {
+            firstName: formData.firstName.trim(),
+            lastName: formData.lastName.trim(),
+            email: formData.email.trim(),
+            phoneNumber: formData.phoneNumber.trim(),
+            department,
+          },
+        },
       );
 
       setApiResponse(response.data);
 
-      if (response.data.status === "error") {
-        setError(response.data.message);
+      const status = String(response.data?.status ?? "").toLowerCase();
+      if (status === "error" || status === "failed" || status === "failure") {
+        setError(
+          response.data.message || "Request was rejected by the server.",
+        );
       } else {
         setIsPopupOpen(true);
         resetForm();
       }
     } catch (err: unknown) {
       const error = err as AxiosError<ApiErrorResponse>;
+      console.error("Sign-up request failed:", {
+        status: error.response?.status,
+        data: error.response?.data,
+        message: error.message,
+      });
 
-      setError(
-        error.response?.data?.message ??
-          "An unexpected error occurred. Please try again."
-      );
+      if (!error.response) {
+        // No response at all: server unreachable, CORS blocked, or offline.
+        setError(
+          "Could not reach the server (network or CORS issue). Please try again or contact the tech team.",
+        );
+      } else {
+        const data = error.response.data as
+          | (ApiErrorResponse & {
+              Message?: string;
+              error?: string;
+              errors?: unknown;
+              detail?: string;
+              field?: string;
+              Field?: string;
+              fieldName?: string;
+              FieldName?: string;
+            })
+          | string
+          | undefined;
+
+        let detail: string | undefined;
+        if (typeof data === "string") {
+          detail = data;
+        } else if (data) {
+          // Backend returns e.g. { "Message": "must not be null", "Field": "..." }
+          const field =
+            data.field || data.Field || data.fieldName || data.FieldName;
+          const msg = data.message || data.Message;
+          detail =
+            (msg && field ? `${field}: ${msg}` : msg) ||
+            data.detail ||
+            data.error ||
+            (Array.isArray(data.errors)
+              ? data.errors
+                  .map((e) =>
+                    typeof e === "string"
+                      ? e
+                      : ((e as { defaultMessage?: string; message?: string })
+                          ?.defaultMessage ??
+                        (e as { message?: string })?.message),
+                  )
+                  .filter(Boolean)
+                  .join(", ")
+              : undefined);
+        }
+
+        setError(
+          `${detail || "Request failed"} (HTTP ${error.response.status})`,
+        );
+      }
     } finally {
       setLoading(false);
     }
@@ -256,7 +323,7 @@ export default function Signup() {
 
           <button
             type="submit"
-            disabled={loading || !department}
+            disabled={loading}
             className="mt-4 w-full rounded-lg bg-gray-800 py-3 text-lg font-semibold text-white hover:bg-gray-900 disabled:opacity-50"
           >
             {loading ? "Processing..." : "Request for Access"}
