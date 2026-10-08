@@ -6,7 +6,7 @@ import path from 'path';
 import type { IncomingMessage } from 'http';
 
 const MESSAGEBIRD_API_KEY = 'i6eEjcUDkU9mCY6TuenfgIQoi';
-const MESSAGEBIRD_CHANNEL_ID = '7e68f5e4-965d-4bbc-9b37-017de54c0d17';
+const MESSAGEBIRD_CHANNEL_ID = '15e98945-548b-475e-98d0-9284ab45ca12';
 const BASE_URL = 'http://localhost:3000';
 
 export const config = {

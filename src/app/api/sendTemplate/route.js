@@ -4,8 +4,8 @@ import { NextResponse } from 'next/server';
 
 // --- Credentials ---
 const MESSAGEBIRD_API_KEY = 'i6eEjcUDkU9mCY6TuenfgIQoi';
-const MESSAGEBIRD_CHANNEL_ID = '7e68f5e4-965d-4bbc-9b37-017de54c0d17';
-const MESSAGEBIRD_WHATSAPP_NAMESPACE = '275630005643112';
+const MESSAGEBIRD_CHANNEL_ID = '15e98945-548b-475e-98d0-9284ab45ca12';
+const MESSAGEBIRD_WHATSAPP_NAMESPACE = '02a380eb_c1c3_4d11_9c74_3fd50ac17d02';
 
 export async function POST(request) {
   try {
