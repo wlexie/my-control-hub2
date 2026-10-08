@@ -15,10 +15,27 @@ export async function POST(request) {
       return NextResponse.json({ error: 'Recipient phone number and templateName are required.' }, { status: 400 });
     }
 
-    let formattedRecipient = String(recipient);
-    if (!formattedRecipient.startsWith('+')) {
-      formattedRecipient = `+${formattedRecipient}`;
-    }
+   let formattedRecipient = String(recipient).trim();
+
+// Remove any spaces, dashes or brackets
+formattedRecipient = formattedRecipient.replace(/[\s\-\(\)]/g, '');
+
+if (formattedRecipient.startsWith('+')) {
+  // Already has country code — use as is
+ 
+} else if (formattedRecipient.startsWith('00')) {
+  // International format with 00 prefix — replace with +
+  
+  formattedRecipient = `+${formattedRecipient.slice(2)}`;
+} else if (formattedRecipient.startsWith('0') && formattedRecipient.length <= 10) {
+  // Local format with leading 0 — assume Kenya (+254)
+  
+  formattedRecipient = `+254${formattedRecipient.slice(1)}`;
+} else if (!formattedRecipient.startsWith('+')) {
+  // No prefix at all — add +
+  
+  formattedRecipient = `+${formattedRecipient}`;
+}
 
     let processedParams = params;
 
