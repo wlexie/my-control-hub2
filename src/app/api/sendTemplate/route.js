@@ -3,7 +3,7 @@
 import { NextResponse } from 'next/server';
 
 // --- Credentials ---
-const MESSAGEBIRD_API_KEY = 'i6eEjcUDkU9mCY6TuenfgIQoi';
+const MESSAGEBIRD_API_KEY = 'dr2t8ASLwlzNr13fZi5ltjh9H';
 const MESSAGEBIRD_CHANNEL_ID = '15e98945-548b-475e-98d0-9284ab45ca12';
 const MESSAGEBIRD_WHATSAPP_NAMESPACE = '02a380eb_c1c3_4d11_9c74_3fd50ac17d02';
 
