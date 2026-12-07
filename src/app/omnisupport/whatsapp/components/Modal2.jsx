@@ -9,13 +9,13 @@ const TEMPLATES = [
   'welcome_basics',
   'welcome_active',
   'potential_user',
-  'welcome_decline',
+  'welcome_declined',
   'welcome_leads',
   'country_updates',
   'insufficient_funds',
   'bank_restriction',
   'Paybill_Transaction',
-  'pending_transaction',
+  'pending_transact',
   'error_help',
   'something_bigg', // New template
   'hint_teaser',   // New template
@@ -247,9 +247,9 @@ Thanks!
 ~ Team Tuma 💙
 `
   },
-  welcome_decline: {
+  welcome_declined: {
     header: "Oops!",
-    body: `Hi ,
+    body: `Hi {{1}},
 
 Thanks for signing up with Tuma.
 

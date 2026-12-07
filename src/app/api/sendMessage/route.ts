@@ -75,12 +75,57 @@ export async function POST(request: Request) {
           },
         };
       }
+
+      // --- SEND TO MESSAGEBIRD ---
+      const messageBirdResponse = await axios.post(
+        'https://conversations.messagebird.com/v1/send',
+        messagePayload,
+        {
+          headers: {
+            Authorization: `AccessKey ${MESSAGEBIRD_API_KEY}`,
+            'Content-Type': 'application/json',
+          },
+        }
+      );
+
+      return NextResponse.json({
+        success: true,
+        response: messageBirdResponse.data,
+      });
+
     } else if (contentType.includes('application/json')) {
       // --- HANDLE TEXT MESSAGE ---
       const body = await request.json();
-      const { recipientPhone, message } = body;
+      const { recipientPhone, message, conversationId } = body;
 
-      if (!recipientPhone || !message) {
+      if (!message) {
+        throw new Error('Message is required.');
+      }
+
+      // If phone is missing but we have a conversationId, reply via conversation endpoint
+      if (conversationId && (!recipientPhone || recipientPhone === 'null')) {
+        const messageBirdResponse = await axios.post(
+          `https://conversations.messagebird.com/v1/conversations/${conversationId}/messages`,
+          {
+            type: 'text',
+            content: { text: message },
+          },
+          {
+            headers: {
+              Authorization: `AccessKey ${MESSAGEBIRD_API_KEY}`,
+              'Content-Type': 'application/json',
+            },
+          }
+        );
+
+        return NextResponse.json({
+          success: true,
+          response: messageBirdResponse.data,
+        });
+      }
+
+      // Otherwise use the standard send endpoint with phone number
+      if (!recipientPhone) {
         throw new Error('Recipient phone number and message are required.');
       }
 
@@ -90,26 +135,28 @@ export async function POST(request: Request) {
         type: 'text',
         content: { text: message },
       };
+
+      // --- SEND TO MESSAGEBIRD ---
+      const messageBirdResponse = await axios.post(
+        'https://conversations.messagebird.com/v1/send',
+        messagePayload,
+        {
+          headers: {
+            Authorization: `AccessKey ${MESSAGEBIRD_API_KEY}`,
+            'Content-Type': 'application/json',
+          },
+        }
+      );
+
+      return NextResponse.json({
+        success: true,
+        response: messageBirdResponse.data,
+      });
+
     } else {
       return NextResponse.json({ error: 'Unsupported Content-Type' }, { status: 415 });
     }
 
-    // --- SEND TO MESSAGEBIRD ---
-    const messageBirdResponse = await axios.post(
-      'https://conversations.messagebird.com/v1/send',
-      messagePayload,
-      {
-        headers: {
-          Authorization: `AccessKey ${MESSAGEBIRD_API_KEY}`,
-          'Content-Type': 'application/json',
-        },
-      }
-    );
-
-    return NextResponse.json({
-      success: true,
-      response: messageBirdResponse.data,
-    });
   } catch (error) {
     const axiosError = error as AxiosError;
     console.error('MessageBird API sending error:', axiosError.response?.data || axiosError.message);

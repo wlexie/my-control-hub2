@@ -76,6 +76,15 @@ const allModulesData = [
     path: "/access-manager",
     roles: ["ADMIN", "COMPLIANCE"],
   },
+  {
+    name: "Referral Programme",
+    iconSrc: "/user-access/images/frame7.svg",
+    title: "Grow Tuma, one referral at a time.",
+    description:
+      "Configure the UK to Kenya referral programme, approve changes with maker-checker control, track referrals and subsidy spend, and keep a full audit trail.",
+    path: "/referral-programme/overview",
+    roles: ["ADMIN", "BACKOFFICE", "COMPLIANCE"],
+  },
 ];
 
 interface SidebarItemProps {

@@ -39,6 +39,9 @@ export function middleware(request: NextRequest) {
     '/omnisupport/sms',
     '/omnisupport/in-app',
 
+    //referral programme
+    '/referral-programme',
+
     //access manager
     '/access-manager',
     '/access-manager/user-access',
