@@ -5,10 +5,8 @@ import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
 import styles from "../referral.module.css";
 import { useReferralProgramme } from "../context/ReferralProgrammeContext";
-import { initials } from "../utils/format";
 import Toast from "./Toast";
 import {
-  ArrowLeftIcon,
   CheckSquareIcon,
   GiftIcon,
   GridIcon,
