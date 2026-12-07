@@ -16,9 +16,9 @@ import {
 } from "./Icons";
 
 /** Route of this module. Change here if you mount it somewhere else. */
-export const REFERRAL_BASE = "/app/referral-programme";
+export const REFERRAL_BASE = "/referral-programme";
 /** Where the "Back to Back Office" link goes. Adjust to your ControlHub back-office route. */
-export const BACK_OFFICE_HREF = "/app/backoffice";
+export const BACK_OFFICE_HREF = "/backoffice";
 
 /** Where the sidebar logo goes: the ControlHub module dashboard. */
 export const DASHBOARD_HREF = "/dashboard";
